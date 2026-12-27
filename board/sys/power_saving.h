@@ -163,6 +163,8 @@ static void enter_stop_mode(void) {
   // cppcheck-suppress misra-c2012-17.3 ; CMSIS __WFI macro expands to inline asm
   __WFI();
 
+  fault_cookie = STOP_MODE_COOKIE;
+  __DSB();
   NVIC_SystemReset();
 }
 

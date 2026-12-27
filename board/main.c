@@ -353,6 +353,10 @@ int main(void) {
     reset_flags |= HEALTH_FLAG_HARDFAULT_RESET;
     print("HardFault CFSR 0x"); puth(fault_cfsr); print(" address 0x"); puth(fault_addr); print(" PC 0x"); puth(fault_pc); print("\n");
   }
+  if (fault_cookie == STOP_MODE_COOKIE) {
+    bootkick_stop_mode_wakeup = true;
+    print("stop mode wakeup\n");
+  }
   fault_cookie = 0U;
   // cleared so the next boot shows only its own reset
   print("RSR 0x"); puth(RCC->RSR); print("\n");

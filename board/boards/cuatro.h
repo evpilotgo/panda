@@ -76,7 +76,8 @@ static void cuatro_init(void) {
   set_gpio_pullup(GPIOC, 2, PULL_DOWN);
 
   // SOM bootkick + reset lines
-  cuatro_set_bootkick(BOOT_BOOTKICK);
+  // CAN or SBU activity on a parked car wakes the panda, that alone mustn't boot the SOM. bootkick_tick does on ignition
+  cuatro_set_bootkick((fault_cookie == STOP_MODE_COOKIE) ? BOOT_STANDBY : BOOT_BOOTKICK);
 
   // fan setup
   set_gpio_alternate(GPIOC, 8, GPIO_AF2_TIM3);
