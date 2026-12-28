@@ -4,8 +4,6 @@
 #include "board/drivers/drivers.h"
 
 bool bootkick_reset_triggered = false;
-// this panda boot is a wakeup from stop mode, so the harness was there already and only ignition boots the SOM
-bool bootkick_stop_mode_wakeup = false;
 
 void bootkick_tick(bool ignition, bool recent_heartbeat) {
   static uint8_t waiting_to_boot_countdown = 0;
@@ -14,7 +12,7 @@ void bootkick_tick(bool ignition, bool recent_heartbeat) {
   static bool bootkick_ign_prev = false;
   static BootState boot_state = BOOT_BOOTKICK;
   BootState boot_state_prev = boot_state;
-  const bool harness_inserted = (harness.status != bootkick_harness_status_prev) && (harness.status != HARNESS_STATUS_NC) && !bootkick_stop_mode_wakeup;
+  const bool harness_inserted = (harness.status != bootkick_harness_status_prev) && (harness.status != HARNESS_STATUS_NC);
 
   if ((ignition && !bootkick_ign_prev) || harness_inserted) {
     // bootkick on rising edge of ignition or harness insertion

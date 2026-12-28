@@ -19,10 +19,6 @@ typedef uint32_t (*board_read_current_mA)(void);
 typedef void (*board_set_ir_power)(uint8_t percentage);
 typedef void (*board_set_fan_enabled)(bool enabled);
 typedef void (*board_set_siren)(bool enabled);
-// left in fault_cookie by a wakeup from stop mode
-#define STOP_MODE_COOKIE 0x53544F50U
-extern uint32_t fault_cookie;
-
 typedef void (*board_set_bootkick)(BootState state);
 typedef bool (*board_read_som_gpio)(void);
 typedef void (*board_set_amp_enabled)(bool enabled);
